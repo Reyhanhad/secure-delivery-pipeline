@@ -84,7 +84,7 @@ jobs:
           push: true
           tags: ${{ env.IMAGE_NAME }}:${{ github.sha }}
           sbom: true
-          provenance: true
+          provenance: mode=min
 
       - name: Install Cosign
         uses: sigstore/cosign-installer@v4.1.4
