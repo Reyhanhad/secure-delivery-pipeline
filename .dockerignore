@@ -1,0 +1,8 @@
+.git
+.github
+.secrets
+node_modules
+coverage
+*.log
+README.md
+test
