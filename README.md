@@ -31,7 +31,7 @@ Pull request or push to main
 ## Stack
 
 - Node.js 24 with the built-in HTTP server and test runner
-- Docker, with a non-root runtime user and health check
+- Docker with a Distroless Node.js runtime running as non-root
 - GitHub Actions for CI/CD
 - Gitleaks for secret detection
 - Trivy for container vulnerability scanning
@@ -68,6 +68,8 @@ The endpoints are `GET /healthz` and `GET /api/items`. Other paths return JSON 4
 ## GitHub Actions behavior
 
 On a pull request and every push to `main`, the workflow runs unit tests, scans the repository for secrets, builds the image, and fails on fixable HIGH or CRITICAL Trivy findings. The `publish` job only runs after those checks pass on `main`.
+
+The final image uses Google's Distroless Node.js 24 runtime. It contains Node.js and the app source, but no shell or package manager; the process runs as the non-root `nonroot` user. The `verify` job builds this same runtime image before scanning it.
 
 The publish job tags the image with the full Git commit SHA, attaches SBOM and provenance attestations, then signs the resulting image digest. It uses GitHub's short-lived OIDC identity; there is no private signing key to store in repository secrets. Package publishing uses the workflow's `GITHUB_TOKEN` and the minimum `packages: write` permission.
 
