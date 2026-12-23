@@ -76,9 +76,14 @@ jobs:
       - name: Set lowercase image name
         run: echo "IMAGE_NAME=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
+      - name: Prepare minimal build event metadata
+        run: printf '{}\n' > "$RUNNER_TEMP/sanitized-github-event.json"
+
       - name: Build and publish immutable image with SBOM and provenance
         id: build
         uses: docker/build-push-action@v6
+        env:
+          GITHUB_EVENT_PATH: ${{ runner.temp }}/sanitized-github-event.json
         with:
           context: .
           push: true
