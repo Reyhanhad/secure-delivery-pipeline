@@ -71,7 +71,7 @@ On a pull request and every push to `main`, the workflow runs unit tests, scans 
 
 The final image uses Google's Distroless Node.js 24 runtime. It contains Node.js and the app source, but no shell or package manager; the process runs as the non-root `nonroot` user. The `verify` job builds this same runtime image before scanning it.
 
-The publish job tags the image with the full Git commit SHA, attaches an SBOM and minimal provenance, then signs the resulting image digest. The event file passed to BuildKit is sanitized so commit author details are not copied into public provenance; the source repository and revision remain available for traceability. It uses GitHub's short-lived OIDC identity; there is no private signing key to store in repository secrets. Package publishing uses the workflow's `GITHUB_TOKEN` and the minimum `packages: write` permission.
+The publish job tags the image with the full Git commit SHA, attaches an SBOM and minimal provenance, then signs the resulting image digest. The source repository and revision remain available for traceability. GitHub push-event metadata can also include commit author details; use GitHub's `users.noreply.github.com` email for commits to public repositories if you don't want a personal email address included. It uses GitHub's short-lived OIDC identity; there is no private signing key to store in repository secrets. Package publishing uses the workflow's `GITHUB_TOKEN` and the minimum `packages: write` permission.
 
 After the first successful push to `main`, find the image under the repository's **Packages** page. To verify it, substitute the repository path, commit tag, and workflow identity shown in the successful run:
 
